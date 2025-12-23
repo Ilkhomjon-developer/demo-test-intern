@@ -1,0 +1,119 @@
+POST localhost:8080/api/v1/cards
+Content-Type: application/json
+Idempotency-Key: b6dbc7fe-8510-4d15-8fa5-371dcc8d7d39
+
+{
+  "userId": 2,
+  "status": "ACTIVE",
+  "currency": "UZS",
+  "initialAmount": 1000
+}
+
+###
+GET http://localhost:8080/api/v1/cards/4784d959-037a-4af7-ae99-af21f12c78a1
+
+###
+POST http://localhost:8080/api/v1/cards/4784d959-037a-4af7-ae99-af21f12c78a1/block
+Content-Type: application/json
+If-Match: 2661fea
+
+###
+POST http://localhost:8080/api/v1/cards/4784d959-037a-4af7-ae99-af21f12c78a1/unblock
+Content-Type: application/json
+If-Match: 2661fea
+
+###
+POST http://localhost:8080/api/v1/21433f85-dd5f-402a-a354-0f183792068e/debit
+Content-Type: application/json
+Idempotency-Key: b6dbc7fe-8510-4d15-8fa5-371dcc8d7d38
+
+{
+  "externalId": "tx-001",
+  "amount": 400,
+  "currency": "UZS",
+  "purpose": "P2P"
+}
+
+###
+
+POST http://localhost:8080/api/v1/4784d959-037a-4af7-ae99-af21f12c78a1/credit
+Content-Type: application/json
+Idempotency-Key: b6dbc7fe-8510-4d15-8fa5-371dcc8d7d40
+
+{
+  "externalId": "tx-001",
+  "amount": 400,
+  "currency": "UZS"
+}
+
+
+### TEST
+POST http://localhost:8080/api/v1/823c1e0b-d5b4-4831-be4d-98f6bd9e1152/credit
+Content-Type: application/json
+Idempotency-Key: b6dbc7fe-8510-4d15-8fa5-371dcc8d7d34
+
+{
+  "externalId": "tx-001",
+  "amount": 400,
+  "currency": "UZS"
+}
+###
+POST http://localhost:8080/api/v1/182f4154-fd78-4424-84ec-7edb1c9e0209/credit
+Content-Type: application/json
+Idempotency-Key: b6dbc7fe-8510-4d15-8fa5-371dcc8d7d36
+
+{
+  "externalId": "tx-002",
+  "amount": 750,
+  "currency": "UZS"
+}
+###
+POST http://localhost:8080/api/v1/3698e780-95d9-44d3-bd1d-ebdd09701635/credit
+Content-Type: application/json
+Idempotency-Key: b6dbc7fe-8510-4d15-8fa5-371dcc8d7d37
+
+{
+  "externalId": "tx-003",
+  "amount": 1200,
+  "currency": "UZS"
+}
+###
+POST http://localhost:8080/api/v1/6f9d119c-9051-4da6-be78-b8a5b3053c50/credit
+Content-Type: application/json
+Idempotency-Key: b6dbc7fe-8510-4d15-8fa5-371dcc8d7d38
+
+{
+  "externalId": "tx-004",
+  "amount": 5000,
+  "currency": "UZS"
+}
+###
+POST http://localhost:8080/api/v1/f32e1b11-7981-4b19-9fda-d097f78d97b4/credit
+Content-Type: application/json
+Idempotency-Key: b6dbc7fe-8510-4d15-8fa5-371dcc8d7d39
+
+{
+  "externalId": "tx-005",
+  "amount": 2300,
+  "currency": "UZS"
+}
+###
+POST http://localhost:8080/api/v1/4784d959-037a-4af7-ae99-af21f12c78a1/credit
+Content-Type: application/json
+Idempotency-Key: b6dbc7fe-8510-4d15-8fa5-371dcc8d7d40
+
+{
+  "externalId": "tx-006",
+  "amount": 180,
+  "currency": "UZS"
+}
+###
+POST http://localhost:8080/api/v1/21433f85-dd5f-402a-a354-0f183792068e/credit
+Content-Type: application/json
+Idempotency-Key: b6dbc7fe-8510-4d15-8fa5-371dcc8d7d35
+
+{
+  "externalId": "tx-007",
+  "amount": 990,
+  "currency": "UZS"
+}
